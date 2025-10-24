@@ -1,0 +1,61 @@
+{
+    "id": "quiz1",
+    "questions": [
+        {
+            "id": "q1",
+            "title": "Capital of France?",
+            "choices": [
+                "Paris",
+                "London",
+                "Rome"
+            ],
+            "goodChoice": "Paris",
+            "score": 25
+        },
+        {
+            "id": "q2",
+            "title": "2 + 2 = ?",
+            "choices": [
+                "2",
+                "4",
+                "5"
+            ],
+            "goodChoice": "4",
+            "score": 50
+        }
+    ],
+    "players": [
+        {
+            "id": "c7d15040-d668-4562-a852-0685532a567d",
+            "name": "Jim",
+            "answers": [
+                {
+                    "id": "36cba8aa-0fd6-4164-97f0-e004fbb70e25",
+                    "questionId": "q1",
+                    "answerChoice": "Paris"
+                },
+                {
+                    "id": "692ad8be-60d4-4bd8-a5f8-2da10e69f39a",
+                    "questionId": "q2",
+                    "answerChoice": "4"
+                }
+            ]
+        },
+        {
+            "id": "614ad5b4-1561-472c-8434-33b2a106eb2d",
+            "name": "Jone",
+            "answers": [
+                {
+                    "id": "9a0c6f10-0850-417c-b43e-2b685c84e571",
+                    "questionId": "q1",
+                    "answerChoice": "4"
+                },
+                {
+                    "id": "a7b943cb-1739-45f6-bb3a-80005f104d93",
+                    "questionId": "q2",
+                    "answerChoice": "4"
+                }
+            ]
+        }
+    ]
+}

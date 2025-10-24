@@ -1,45 +1,51 @@
-import 'package:my_first_project/domain/quiz.dart';
 import 'package:test/test.dart';
+import '../lib/domain/quiz.dart';
 
 void main() {
-  Question q1 = Question(
-      title: "1+1", choices: ['1', '2', '3'], goodChoice: '2', score: 25);
-  Question q2 = Question(
-      title: "1+9", choices: ['10', '20', '30'], goodChoice: '10', score: 50);
+  group('Quiz Domain Tests', () {
+    late Quiz quiz;
+    late Question q1;
+    late Question q2;
 
-  test('total score 100%', () {
-    Quiz qz1 = Quiz(questions: [q1, q2]);
-    qz1.addPlayers("Alice");
+    setUp(() {
+      q1 = Question(title: 'Capital of France?', choices: ['Paris', 'London', 'Rome'], goodChoice: 'Paris', score: 25);
+      q2 = Question(title: '2 + 2 = ?', choices: ['2', '4', '5'], goodChoice: '4', score: 50);
+      quiz = Quiz(questions: [q1, q2]);
+    });
 
-    Player player = qz1.players.first;
-    player.addAnswer(Answer(question: q1, answerChoice: '2'));
-    player.addAnswer(Answer(question: q2, answerChoice: '10'));
+    test('Player can be added', () {
+      quiz.addPlayers('Alice');
+      expect(quiz.players.length, 1);
+      expect(quiz.players[0].name, 'Alice');
+      expect(quiz.players[0].id, isNotNull);
+    });
 
-    expect(player.getScoreInPercentage(), equals(100));
-    expect(player.getScore(), equals(75));
-  });
+    test('Answer scoring works', () {
+      final player = Player(name: 'Bob');
+      player.addAnswer(Answer(questionId: q1.id, answerChoice: 'Paris'));
+      player.addAnswer(Answer(questionId: q2.id, answerChoice: '2'));
+      quiz.players.add(player);
 
-  test('total score 50%', () {
-    Quiz qz1 = Quiz(questions: [q1, q2]);
-    qz1.addPlayers("Bob");
+      expect(player.getScoreInPercentage(quiz), closeTo(33.33, 0.01));
+      expect(player.getScore(quiz), 25);
+    });
 
-    Player player = qz1.players.first;
-    player.addAnswer(Answer(question: q1, answerChoice: '1'));
-    player.addAnswer(Answer(question: q2, answerChoice: '10'));
+    test('getQuestionById returns correct question', () {
+      expect(quiz.getQuestionById(q1.id), q1);
+      expect(quiz.getQuestionById('nonexistent'), isNull);
+    });
 
-    expect(player.getScoreInPercentage(), equals(66.67));
-    expect(player.getScore(), equals(50));
-  });
+    test('All objects have unique IDs', () {
+      final ids = [q1.id, q2.id];
+      final player = Player(name: 'Charlie');
+      player.addAnswer(Answer(questionId: q1.id, answerChoice: 'Paris'));
+      ids.add(player.id);
+      for (var ans in player.answers) {
+        ids.add(ans.id);
+      }
 
-  test('total score 0%', () {
-    Quiz qz1 = Quiz(questions: [q1, q2]);
-    qz1.addPlayers("Charlie");
-
-    Player player = qz1.players.first;
-    player.addAnswer(Answer(question: q1, answerChoice: '3'));
-    player.addAnswer(Answer(question: q2, answerChoice: '20'));
-
-    expect(player.getScoreInPercentage(), equals(0));
-    expect(player.getScore(), equals(0));
+      final uniqueIds = ids.toSet();
+      expect(uniqueIds.length, ids.length); // no duplicates
+    });
   });
 }

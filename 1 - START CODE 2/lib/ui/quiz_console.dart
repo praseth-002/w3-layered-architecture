@@ -27,7 +27,7 @@ class QuizConsole {
 
         // Check for null input
         if (userInput != null && userInput.isNotEmpty) {
-          Answer answer = Answer(question: question, answerChoice: userInput);
+          Answer answer = Answer(questionId: question.id, answerChoice: userInput);
           player.addAnswer(answer);
         } else {
           print('No answer entered. Skipping question.');
@@ -36,8 +36,8 @@ class QuizConsole {
         print('');
       }
 
-      double scorePercent = player.getScoreInPercentage();
-      double scorePoint = player.getScore();
+      double scorePercent = player.getScoreInPercentage(quiz);
+      double scorePoint = player.getScore(quiz);
       print('${player.name} score in percentage: $scorePercent % correct');
       print('${player.name} score in points: $scorePoint correct');
       print("--- --- --- --- ---\n");
